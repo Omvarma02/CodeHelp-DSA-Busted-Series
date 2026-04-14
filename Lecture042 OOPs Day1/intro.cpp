@@ -1,4 +1,5 @@
 #include<iostream>
+#include<cstring>
 using namespace std;
 
 class Hero {
@@ -12,9 +13,12 @@ class Hero {
     char level;
     static int timeToComplete;
 
+    static const int MAX_NAME_LEN = 100;
+
     Hero() {
         cout << "Simple constructor called" << endl;
-        name = new char[100];
+        name = new char[MAX_NAME_LEN];
+        name[0] = '\0';
     }
 
     //Paramerterised Constructor
@@ -64,7 +68,8 @@ class Hero {
     }
 
     void setName(char name[]) {
-        strcpy(this->name, name);
+        strncpy(this->name, name, MAX_NAME_LEN - 1);
+        this->name[MAX_NAME_LEN - 1] = '\0';
     }
 
     static int random() {
@@ -74,6 +79,7 @@ class Hero {
     //Destructor
     ~Hero() {   
         cout << "Destructor bhai called" << endl;
+        delete [] name;
     }
 
 };
